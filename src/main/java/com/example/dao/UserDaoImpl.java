@@ -3,6 +3,7 @@ package com.example.dao;
 import com.example.entity.User;
 import com.example.util.HibernateUtil;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.apache.logging.log4j.LogManager;
@@ -14,7 +15,11 @@ import java.util.Optional;
 public class UserDaoImpl implements UserDao {
 
     private static final Logger logger = LogManager.getLogger(UserDaoImpl.class);
+    private final SessionFactory sessionFactory;
 
+    public UserDaoImpl(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
     @Override
     public Optional<User> findById(Long id) {
         Transaction transaction = null;
