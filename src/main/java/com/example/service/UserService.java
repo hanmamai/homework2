@@ -14,6 +14,10 @@ public class UserService {
     private static final Logger logger = LogManager.getLogger(UserService.class);
     private final UserDao userDao;
 
+    public UserService(UserDao userDao) {
+        this.userDao = userDao;
+    }
+
     public UserService() {
         this.userDao = new UserDaoImpl();
     }
